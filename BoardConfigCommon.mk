@@ -84,7 +84,7 @@ TARGET_KERNEL_EXT_MODULE_ROOT := kernel/samsung/sm8650-modules
 BOARD_USES_METADATA_PARTITION := true
 
 # Partitions
--include vendor/lineage/config/BoardConfigReservedSize.mk
+-include vendor/rr/config/BoardConfigReservedSize.mk
 BOARD_PRODUCTIMAGE_MINIMAL_PARTITION_RESERVED_SIZE := false
 
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
