@@ -1,10 +1,10 @@
 # system_suspend probes the keymint HAL once at boot. The probe is denied and
-# the two domains sit on opposite policy sides (system_suspend was platform-
-# private until the type promotion above), so no allow/dontaudit could live in
-# vendor policy before. Benign one-shot; the probe keeps failing exactly as it
-# does today - suppress the log (QSPM pattern).
-dontaudit system_suspend vendor_hal_keymint_qti:binder { call transfer };
+# the domain is platform-private (a public promotion fails se_freeze_test), so
+# the rules reference it via the system_suspend_internal_server attribute -
+# platform public, held only by the system_suspend domain. Benign one-shot;
+# the probe keeps failing exactly as it does today (QSPM pattern).
+dontaudit system_suspend_internal_server vendor_hal_keymint_qti:binder { call transfer };
 
 
 # Benign repeated suspend-stats sysfs reads (wakeup_count, *_time_ms, ...)
-dontaudit system_suspend sysfs:file read;
+dontaudit system_suspend_internal_server sysfs:file read;
